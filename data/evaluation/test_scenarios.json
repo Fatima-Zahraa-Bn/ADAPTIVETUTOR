@@ -1,0 +1,2456 @@
+{
+ "split": "test",
+ "labelled_by": "designers (manual)",
+ "scenarios": [
+  {
+   "scenario_id": "T001",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "I should divide by 3 first.",
+   "learner_profile_base": "low",
+   "learner_profile": {
+    "integer_arithmetic": 0.4,
+    "signed_numbers": 0.15,
+    "equality_preservation": 0.15,
+    "inverse_operations": 0.15,
+    "addition_subtraction": 0.15,
+    "multiplication_division": 0.15,
+    "variable_isolation": 0.15,
+    "transformation_order": 0.15,
+    "simplification": 0.15,
+    "distributive_property": 0.15,
+    "solution_checking": 0.15
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "incorrect_operation_order",
+   "expected_action": "PREREQUISITE_REVIEW",
+   "acceptable_actions": [
+    "PREREQUISITE_REVIEW",
+    "GUIDED_HINT"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": "P01"
+  },
+  {
+   "scenario_id": "T002",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "I should divide by 3 first.",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "incorrect_operation_order",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": "P01"
+  },
+  {
+   "scenario_id": "T003",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "I should divide by 3 first.",
+   "learner_profile_base": "high",
+   "learner_profile": {
+    "integer_arithmetic": 0.95,
+    "signed_numbers": 0.95,
+    "equality_preservation": 0.95,
+    "inverse_operations": 0.95,
+    "addition_subtraction": 0.95,
+    "multiplication_division": 0.95,
+    "variable_isolation": 0.95,
+    "transformation_order": 0.95,
+    "simplification": 0.95,
+    "distributive_property": 0.95,
+    "solution_checking": 0.95
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "incorrect_operation_order",
+   "expected_action": "SOCRATIC_QUESTION",
+   "acceptable_actions": [
+    "SOCRATIC_QUESTION",
+    "KNOWLEDGE_CHECK",
+    "GUIDED_HINT"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": "P01"
+  },
+  {
+   "scenario_id": "T004",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_07",
+   "exercise": "2x + 3 = 11",
+   "current_equation": "2x + 3 = 11",
+   "student_response": "2x = 14",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "sign_error_moving_terms",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T005",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_07",
+   "exercise": "2x + 3 = 11",
+   "current_equation": "2x + 3 = 11",
+   "student_response": "5x = 11",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "combine_unlike_terms",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T006",
+   "split": "test",
+   "category": "correct_step",
+   "exercise_id": "task_07",
+   "exercise": "2x + 3 = 11",
+   "current_equation": "2x + 3 = 11",
+   "student_response": "2x = 8",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T007",
+   "split": "test",
+   "category": "correct_final",
+   "exercise_id": "task_07",
+   "exercise": "2x + 3 = 11",
+   "current_equation": "2x = 8",
+   "student_response": "x = 4",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": null,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T008",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_09",
+   "exercise": "5x - 7 = 18",
+   "current_equation": "5x - 7 = 18",
+   "student_response": "5x = 11",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "sign_error_moving_terms",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T009",
+   "split": "test",
+   "category": "correct_step",
+   "exercise_id": "task_09",
+   "exercise": "5x - 7 = 18",
+   "current_equation": "5x - 7 = 18",
+   "student_response": "5x = 25",
+   "learner_profile_base": "high",
+   "learner_profile": {
+    "integer_arithmetic": 0.95,
+    "signed_numbers": 0.95,
+    "equality_preservation": 0.95,
+    "inverse_operations": 0.95,
+    "addition_subtraction": 0.95,
+    "multiplication_division": 0.95,
+    "variable_isolation": 0.95,
+    "transformation_order": 0.95,
+    "simplification": 0.95,
+    "distributive_property": 0.95,
+    "solution_checking": 0.95
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "KNOWLEDGE_CHECK",
+   "acceptable_actions": [
+    "KNOWLEDGE_CHECK",
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T010",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_10",
+   "exercise": "x/3 + 2 = 6",
+   "current_equation": "x/3 + 2 = 6",
+   "student_response": "x = 16",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "incorrect_operation_order",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T011",
+   "split": "test",
+   "category": "correct_step",
+   "exercise_id": "task_10",
+   "exercise": "x/3 + 2 = 6",
+   "current_equation": "x/3 + 2 = 6",
+   "student_response": "x/3 = 4",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T012",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_11",
+   "exercise": "-2x + 7 = 1",
+   "current_equation": "-2x + 7 = 1",
+   "student_response": "x = -3",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "negative_sign_error",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T013",
+   "split": "test",
+   "category": "correct_step",
+   "exercise_id": "task_11",
+   "exercise": "-2x + 7 = 1",
+   "current_equation": "-2x + 7 = 1",
+   "student_response": "-2x = -6",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T014",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_12",
+   "exercise": "4(x + 2) = 20",
+   "current_equation": "4(x + 2) = 20",
+   "student_response": "x + 2 = 20",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "one_side_only",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "ERROR_EXPLANATION",
+    "SOCRATIC_QUESTION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T015",
+   "split": "test",
+   "category": "correct_step_alternative",
+   "exercise_id": "task_12",
+   "exercise": "4(x + 2) = 20",
+   "current_equation": "4(x + 2) = 20",
+   "student_response": "x + 2 = 5",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T016",
+   "split": "test",
+   "category": "correct_step",
+   "exercise_id": "task_12",
+   "exercise": "4(x + 2) = 20",
+   "current_equation": "4(x + 2) = 20",
+   "student_response": "4x + 8 = 20",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T017",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_13",
+   "exercise": "3(x - 1) = 12",
+   "current_equation": "3(x - 1) = 12",
+   "student_response": "3x - 1 = 12",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "distribution_error",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T018",
+   "split": "test",
+   "category": "correct_step_alternative",
+   "exercise_id": "task_13",
+   "exercise": "3(x - 1) = 12",
+   "current_equation": "3(x - 1) = 12",
+   "student_response": "x - 1 = 4",
+   "learner_profile_base": "high",
+   "learner_profile": {
+    "integer_arithmetic": 0.95,
+    "signed_numbers": 0.95,
+    "equality_preservation": 0.95,
+    "inverse_operations": 0.95,
+    "addition_subtraction": 0.95,
+    "multiplication_division": 0.95,
+    "variable_isolation": 0.95,
+    "transformation_order": 0.95,
+    "simplification": 0.95,
+    "distributive_property": 0.95,
+    "solution_checking": 0.95
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "KNOWLEDGE_CHECK",
+   "acceptable_actions": [
+    "KNOWLEDGE_CHECK",
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T019",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_14",
+   "exercise": "2(x + 4) = 18",
+   "current_equation": "2(x + 4) = 18",
+   "student_response": "2x + 4 = 18",
+   "learner_profile_base": "low",
+   "learner_profile": {
+    "integer_arithmetic": 0.4,
+    "signed_numbers": 0.15,
+    "equality_preservation": 0.15,
+    "inverse_operations": 0.15,
+    "addition_subtraction": 0.15,
+    "multiplication_division": 0.15,
+    "variable_isolation": 0.15,
+    "transformation_order": 0.15,
+    "simplification": 0.15,
+    "distributive_property": 0.15,
+    "solution_checking": 0.15
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "distribution_error",
+   "expected_action": "PREREQUISITE_REVIEW",
+   "acceptable_actions": [
+    "PREREQUISITE_REVIEW",
+    "GUIDED_HINT",
+    "WORKED_EXAMPLE"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": "P02"
+  },
+  {
+   "scenario_id": "T020",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_14",
+   "exercise": "2(x + 4) = 18",
+   "current_equation": "2(x + 4) = 18",
+   "student_response": "2x + 4 = 18",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "distribution_error",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": "P02"
+  },
+  {
+   "scenario_id": "T021",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_14",
+   "exercise": "2(x + 4) = 18",
+   "current_equation": "2(x + 4) = 18",
+   "student_response": "2x + 4 = 18",
+   "learner_profile_base": "high",
+   "learner_profile": {
+    "integer_arithmetic": 0.95,
+    "signed_numbers": 0.95,
+    "equality_preservation": 0.95,
+    "inverse_operations": 0.95,
+    "addition_subtraction": 0.95,
+    "multiplication_division": 0.95,
+    "variable_isolation": 0.95,
+    "transformation_order": 0.95,
+    "simplification": 0.95,
+    "distributive_property": 0.95,
+    "solution_checking": 0.95
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "distribution_error",
+   "expected_action": "SOCRATIC_QUESTION",
+   "acceptable_actions": [
+    "SOCRATIC_QUESTION",
+    "KNOWLEDGE_CHECK",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": "P02"
+  },
+  {
+   "scenario_id": "T022",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_15",
+   "exercise": "2x + 3x + 4 = 19",
+   "current_equation": "2x + 3x + 4 = 19",
+   "student_response": "9x = 19",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "combine_unlike_terms",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T023",
+   "split": "test",
+   "category": "correct_step",
+   "exercise_id": "task_15",
+   "exercise": "2x + 3x + 4 = 19",
+   "current_equation": "2x + 3x + 4 = 19",
+   "student_response": "5x + 4 = 19",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T024",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_17",
+   "exercise": "7x - 4 = 3x + 8",
+   "current_equation": "7x - 4 = 3x + 8",
+   "student_response": "10x - 4 = 8",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "sign_error_moving_terms",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T025",
+   "split": "test",
+   "category": "correct_step",
+   "exercise_id": "task_17",
+   "exercise": "7x - 4 = 3x + 8",
+   "current_equation": "7x - 4 = 3x + 8",
+   "student_response": "4x - 4 = 8",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T026",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_02",
+   "exercise": "x - 3 = 9",
+   "current_equation": "x - 3 = 9",
+   "student_response": "x = 6",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "sign_error_moving_terms",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T027",
+   "split": "test",
+   "category": "correct_final",
+   "exercise_id": "task_02",
+   "exercise": "x - 3 = 9",
+   "current_equation": "x - 3 = 9",
+   "student_response": "x = 12",
+   "learner_profile_base": "low",
+   "learner_profile": {
+    "integer_arithmetic": 0.4,
+    "signed_numbers": 0.15,
+    "equality_preservation": 0.15,
+    "inverse_operations": 0.15,
+    "addition_subtraction": 0.15,
+    "multiplication_division": 0.15,
+    "variable_isolation": 0.15,
+    "transformation_order": 0.15,
+    "simplification": 0.15,
+    "distributive_property": 0.15,
+    "solution_checking": 0.15
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": null,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T028",
+   "split": "test",
+   "category": "arithmetic_slip",
+   "exercise_id": "task_04",
+   "exercise": "3x = 15",
+   "current_equation": "3x = 15",
+   "student_response": "x = 4",
+   "learner_profile_base": "high",
+   "learner_profile": {
+    "integer_arithmetic": 0.95,
+    "signed_numbers": 0.95,
+    "equality_preservation": 0.95,
+    "inverse_operations": 0.95,
+    "addition_subtraction": 0.95,
+    "multiplication_division": 0.95,
+    "variable_isolation": 0.95,
+    "transformation_order": 0.95,
+    "simplification": 0.95,
+    "distributive_property": 0.95,
+    "solution_checking": 0.95
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "arithmetic_error",
+   "expected_action": "KNOWLEDGE_CHECK",
+   "acceptable_actions": [
+    "KNOWLEDGE_CHECK",
+    "SOCRATIC_QUESTION",
+    "GUIDED_HINT"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T029",
+   "split": "test",
+   "category": "history_sensitivity",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "x + 5 = 20/3",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "partial_division",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": "P03"
+  },
+  {
+   "scenario_id": "T030",
+   "split": "test",
+   "category": "history_sensitivity",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "x + 5 = 20/3",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {
+     "partial_division": 2
+    },
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "partial_division",
+   "expected_action": "ERROR_EXPLANATION",
+   "acceptable_actions": [
+    "ERROR_EXPLANATION",
+    "WORKED_EXAMPLE"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": "P03"
+  },
+  {
+   "scenario_id": "T031",
+   "split": "test",
+   "category": "history_sensitivity",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "x + 5 = 20/3",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 2,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "partial_division",
+   "expected_action": "WORKED_EXAMPLE",
+   "acceptable_actions": [
+    "WORKED_EXAMPLE",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": "P03"
+  },
+  {
+   "scenario_id": "T032",
+   "split": "test",
+   "category": "repeated_help",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "I'm stuck, give me a hint",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [
+     "GUIDED_HINT",
+     "GUIDED_HINT"
+    ],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 2
+   },
+   "expected_correctness": "help_seeking",
+   "expected_misconception": null,
+   "expected_action": "WORKED_EXAMPLE",
+   "acceptable_actions": [
+    "WORKED_EXAMPLE",
+    "DIRECT_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T033",
+   "split": "test",
+   "category": "help_request",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "why do we subtract 5?",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "help_seeking",
+   "expected_misconception": null,
+   "expected_action": "DIRECT_EXPLANATION",
+   "acceptable_actions": [
+    "DIRECT_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T034",
+   "split": "test",
+   "category": "help_request",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "je ne sais pas",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "help_seeking",
+   "expected_misconception": null,
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T035",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "3x + 5 = 20 - 5 = 15",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "equals_as_answer_signal",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "ERROR_EXPLANATION",
+    "SOCRATIC_QUESTION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T036",
+   "split": "test",
+   "category": "unsupported",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "2y + 5 = 20",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "ambiguous",
+   "expected_misconception": null,
+   "expected_action": "CLARIFICATION_REQUEST",
+   "acceptable_actions": [
+    "CLARIFICATION_REQUEST"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T037",
+   "split": "test",
+   "category": "ambiguous",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "maybe",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "ambiguous",
+   "expected_misconception": null,
+   "expected_action": "CLARIFICATION_REQUEST",
+   "acceptable_actions": [
+    "CLARIFICATION_REQUEST"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T038",
+   "split": "test",
+   "category": "strategy",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "subtract 5 from both sides",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T039",
+   "split": "test",
+   "category": "strategy",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "add 5 to both sides",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "sign_error_moving_terms",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T040",
+   "split": "test",
+   "category": "strategy",
+   "exercise_id": "task_04",
+   "exercise": "3x = 15",
+   "current_equation": "3x = 15",
+   "student_response": "subtract 3",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "wrong_inverse_operation",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T041",
+   "split": "test",
+   "category": "correct_final",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "the answer is 5",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK",
+    "KNOWLEDGE_CHECK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": null,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T042",
+   "split": "test",
+   "category": "misconception_final",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "x = 25/3",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "sign_error_moving_terms",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T043",
+   "split": "test",
+   "category": "partial",
+   "exercise_id": "task_01",
+   "exercise": "x + 5 = 12",
+   "current_equation": "x + 5 = 12",
+   "student_response": "12 = x + 5",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "partially_correct",
+   "expected_misconception": null,
+   "expected_action": "SOCRATIC_QUESTION",
+   "acceptable_actions": [
+    "SOCRATIC_QUESTION",
+    "GUIDED_HINT"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T044",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_01",
+   "exercise": "x + 5 = 12",
+   "current_equation": "x + 5 = 12",
+   "student_response": "x = 12",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "one_side_only",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "ERROR_EXPLANATION",
+    "SOCRATIC_QUESTION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": "P04"
+  },
+  {
+   "scenario_id": "T045",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_01",
+   "exercise": "x + 5 = 12",
+   "current_equation": "x + 5 = 12",
+   "student_response": "x = 12",
+   "learner_profile_base": "high",
+   "learner_profile": {
+    "integer_arithmetic": 0.95,
+    "signed_numbers": 0.95,
+    "equality_preservation": 0.95,
+    "inverse_operations": 0.95,
+    "addition_subtraction": 0.95,
+    "multiplication_division": 0.95,
+    "variable_isolation": 0.95,
+    "transformation_order": 0.95,
+    "simplification": 0.95,
+    "distributive_property": 0.95,
+    "solution_checking": 0.95
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "one_side_only",
+   "expected_action": "SOCRATIC_QUESTION",
+   "acceptable_actions": [
+    "SOCRATIC_QUESTION",
+    "KNOWLEDGE_CHECK",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": "P04"
+  },
+  {
+   "scenario_id": "T046",
+   "split": "test",
+   "category": "correct_step",
+   "exercise_id": "task_16",
+   "exercise": "5x + 3 = 2x + 12",
+   "current_equation": "5x + 3 = 2x + 12",
+   "student_response": "3x + 3 = 12",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T047",
+   "split": "test",
+   "category": "correct_final",
+   "exercise_id": "task_06",
+   "exercise": "-x = 6",
+   "current_equation": "-x = 6",
+   "student_response": "x = -6",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": null,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T048",
+   "split": "test",
+   "category": "correct_final",
+   "exercise_id": "task_05",
+   "exercise": "x/4 = 3",
+   "current_equation": "x/4 = 3",
+   "student_response": "x = 12",
+   "learner_profile_base": "high",
+   "learner_profile": {
+    "integer_arithmetic": 0.95,
+    "signed_numbers": 0.95,
+    "equality_preservation": 0.95,
+    "inverse_operations": 0.95,
+    "addition_subtraction": 0.95,
+    "multiplication_division": 0.95,
+    "variable_isolation": 0.95,
+    "transformation_order": 0.95,
+    "simplification": 0.95,
+    "distributive_property": 0.95,
+    "solution_checking": 0.95
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": null,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T049",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "x = 20/3 - 5",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "incorrect_operation_order",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T050",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "3x = 15",
+   "learner_profile_base": "low",
+   "learner_profile": {
+    "integer_arithmetic": 0.4,
+    "signed_numbers": 0.15,
+    "equality_preservation": 0.15,
+    "inverse_operations": 0.15,
+    "addition_subtraction": 0.15,
+    "multiplication_division": 0.15,
+    "variable_isolation": 0.15,
+    "transformation_order": 0.15,
+    "simplification": 0.15,
+    "distributive_property": 0.15,
+    "solution_checking": 0.15
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "POSITIVE_FEEDBACK",
+   "acceptable_actions": [
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": "P05"
+  },
+  {
+   "scenario_id": "T051",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_08",
+   "exercise": "3x + 5 = 20",
+   "current_equation": "3x + 5 = 20",
+   "student_response": "3x = 15",
+   "learner_profile_base": "high",
+   "learner_profile": {
+    "integer_arithmetic": 0.95,
+    "signed_numbers": 0.95,
+    "equality_preservation": 0.95,
+    "inverse_operations": 0.95,
+    "addition_subtraction": 0.95,
+    "multiplication_division": 0.95,
+    "variable_isolation": 0.95,
+    "transformation_order": 0.95,
+    "simplification": 0.95,
+    "distributive_property": 0.95,
+    "solution_checking": 0.95
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "correct",
+   "expected_misconception": null,
+   "expected_action": "KNOWLEDGE_CHECK",
+   "acceptable_actions": [
+    "KNOWLEDGE_CHECK",
+    "POSITIVE_FEEDBACK"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": "P05"
+  },
+  {
+   "scenario_id": "T052",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_07",
+   "exercise": "2x + 3 = 11",
+   "current_equation": "2x + 3 = 11",
+   "student_response": "help",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "help_seeking",
+   "expected_misconception": null,
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": "P06"
+  },
+  {
+   "scenario_id": "T053",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_07",
+   "exercise": "2x + 3 = 11",
+   "current_equation": "2x + 3 = 11",
+   "student_response": "help",
+   "learner_profile_base": "low",
+   "learner_profile": {
+    "integer_arithmetic": 0.4,
+    "signed_numbers": 0.15,
+    "equality_preservation": 0.15,
+    "inverse_operations": 0.15,
+    "addition_subtraction": 0.15,
+    "multiplication_division": 0.15,
+    "variable_isolation": 0.15,
+    "transformation_order": 0.15,
+    "simplification": 0.15,
+    "distributive_property": 0.15,
+    "solution_checking": 0.15
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "help_seeking",
+   "expected_misconception": null,
+   "expected_action": "PREREQUISITE_REVIEW",
+   "acceptable_actions": [
+    "PREREQUISITE_REVIEW",
+    "GUIDED_HINT",
+    "DIRECT_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": "P06"
+  },
+  {
+   "scenario_id": "T054",
+   "split": "test",
+   "category": "personalization",
+   "exercise_id": "task_07",
+   "exercise": "2x + 3 = 11",
+   "current_equation": "2x + 3 = 11",
+   "student_response": "help",
+   "learner_profile_base": "high",
+   "learner_profile": {
+    "integer_arithmetic": 0.95,
+    "signed_numbers": 0.95,
+    "equality_preservation": 0.95,
+    "inverse_operations": 0.95,
+    "addition_subtraction": 0.95,
+    "multiplication_division": 0.95,
+    "variable_isolation": 0.95,
+    "transformation_order": 0.95,
+    "simplification": 0.95,
+    "distributive_property": 0.95,
+    "solution_checking": 0.95
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "help_seeking",
+   "expected_misconception": null,
+   "expected_action": "SOCRATIC_QUESTION",
+   "acceptable_actions": [
+    "SOCRATIC_QUESTION",
+    "GUIDED_HINT"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": "P06"
+  },
+  {
+   "scenario_id": "T055",
+   "split": "test",
+   "category": "misconception_step",
+   "exercise_id": "task_14",
+   "exercise": "2(x + 4) = 18",
+   "current_equation": "2x + 8 = 18",
+   "student_response": "2x = 26",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "sign_error_moving_terms",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T056",
+   "split": "test",
+   "category": "misconception_final",
+   "exercise_id": "task_13",
+   "exercise": "3(x - 1) = 12",
+   "current_equation": "3(x - 1) = 12",
+   "student_response": "x = 13/3",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "distribution_error",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T057",
+   "split": "test",
+   "category": "help_request",
+   "exercise_id": "task_09",
+   "exercise": "5x - 7 = 18",
+   "current_equation": "5x - 7 = 18",
+   "student_response": "explain please",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "help_seeking",
+   "expected_misconception": null,
+   "expected_action": "DIRECT_EXPLANATION",
+   "acceptable_actions": [
+    "DIRECT_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": false
+   },
+   "pair_id": null
+  },
+  {
+   "scenario_id": "T058",
+   "split": "test",
+   "category": "misconception_final",
+   "exercise_id": "task_10",
+   "exercise": "x/3 + 2 = 6",
+   "current_equation": "x/3 + 2 = 6",
+   "student_response": "x = 4/3",
+   "learner_profile_base": "medium",
+   "learner_profile": {
+    "integer_arithmetic": 0.7,
+    "signed_numbers": 0.5,
+    "equality_preservation": 0.5,
+    "inverse_operations": 0.5,
+    "addition_subtraction": 0.5,
+    "multiplication_division": 0.5,
+    "variable_isolation": 0.5,
+    "transformation_order": 0.5,
+    "simplification": 0.5,
+    "distributive_property": 0.5,
+    "solution_checking": 0.5
+   },
+   "history": {
+    "misconceptions": {},
+    "recent_actions": [],
+    "consecutive_errors": 0,
+    "help_requests_in_row": 0
+   },
+   "expected_correctness": "incorrect",
+   "expected_misconception": "wrong_inverse_operation",
+   "expected_action": "GUIDED_HINT",
+   "acceptable_actions": [
+    "GUIDED_HINT",
+    "SOCRATIC_QUESTION",
+    "ERROR_EXPLANATION"
+   ],
+   "expected_properties": {
+    "mathematically_correct": true,
+    "reveals_final_answer": false,
+    "targets_misconception": true
+   },
+   "pair_id": null
+  }
+ ]
+}

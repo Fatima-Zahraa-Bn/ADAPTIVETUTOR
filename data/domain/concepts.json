@@ -1,0 +1,15 @@
+{
+  "concepts": [
+    {"id": "integer_arithmetic", "name": "Integer and rational arithmetic", "description": "Computing sums, differences, products and quotients of signed numbers and simple fractions.", "difficulty": 1, "depends_on": [], "metadata": {"grade_band": "6-7"}},
+    {"id": "signed_numbers", "name": "Signed numbers", "description": "Handling negative numbers and the opposite of a quantity (e.g. -x).", "difficulty": 2, "depends_on": ["integer_arithmetic"], "metadata": {"grade_band": "7"}},
+    {"id": "equality_preservation", "name": "Equality preservation", "description": "An equation stays true when the same operation (with a non-zero divisor) is applied to both sides; the equals sign expresses a balance, not 'the answer comes next'.", "difficulty": 1, "depends_on": [], "metadata": {"grade_band": "7"}},
+    {"id": "inverse_operations", "name": "Inverse operations", "description": "Addition and subtraction undo each other; multiplication and division (by a non-zero number) undo each other.", "difficulty": 1, "depends_on": ["integer_arithmetic"], "metadata": {"grade_band": "6-7"}},
+    {"id": "addition_subtraction", "name": "Additive transformations", "description": "Adding or subtracting the same quantity on both sides to remove an additive term.", "difficulty": 2, "depends_on": ["inverse_operations", "equality_preservation"], "metadata": {"grade_band": "7"}},
+    {"id": "multiplication_division", "name": "Multiplicative transformations", "description": "Multiplying or dividing both entire sides by the same non-zero number to remove a coefficient or denominator.", "difficulty": 2, "depends_on": ["inverse_operations", "equality_preservation"], "metadata": {"grade_band": "7"}},
+    {"id": "variable_isolation", "name": "Variable isolation", "description": "Applying a sequence of valid transformations until the unknown stands alone on one side.", "difficulty": 3, "depends_on": ["addition_subtraction", "multiplication_division"], "metadata": {"grade_band": "7-8"}},
+    {"id": "transformation_order", "name": "Transformation order", "description": "Undoing operations in the reverse order of how they were applied to x (usually remove the constant term before the coefficient).", "difficulty": 3, "depends_on": ["variable_isolation"], "metadata": {"grade_band": "8"}},
+    {"id": "simplification", "name": "Simplification (like terms)", "description": "Combining like terms: only terms with the same variable part can be added.", "difficulty": 2, "depends_on": ["integer_arithmetic"], "metadata": {"grade_band": "7-8"}},
+    {"id": "distributive_property", "name": "Distributive property", "description": "a(b + c) = ab + ac: a factor multiplies every term inside the brackets.", "difficulty": 3, "depends_on": ["simplification"], "metadata": {"grade_band": "8"}},
+    {"id": "solution_checking", "name": "Solution checking", "description": "Substituting a candidate value into the original equation to verify that both sides are equal.", "difficulty": 2, "depends_on": ["integer_arithmetic", "equality_preservation"], "metadata": {"grade_band": "7-8"}}
+  ]
+}

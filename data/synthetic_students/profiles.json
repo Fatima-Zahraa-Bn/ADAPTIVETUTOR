@@ -1,0 +1,15 @@
+{
+  "_note": "Synthetic, pseudonymous learner profiles. All mastery values are SYNTHETIC ASSUMPTIONS chosen by the designers for testing; they are not measurements of real students.",
+  "base_profiles": {
+    "low":    {"integer_arithmetic": 0.40, "signed_numbers": 0.15, "equality_preservation": 0.15, "inverse_operations": 0.15, "addition_subtraction": 0.15, "multiplication_division": 0.15, "variable_isolation": 0.15, "transformation_order": 0.15, "simplification": 0.15, "distributive_property": 0.15, "solution_checking": 0.15},
+    "medium": {"integer_arithmetic": 0.70, "signed_numbers": 0.50, "equality_preservation": 0.50, "inverse_operations": 0.50, "addition_subtraction": 0.50, "multiplication_division": 0.50, "variable_isolation": 0.50, "transformation_order": 0.50, "simplification": 0.50, "distributive_property": 0.50, "solution_checking": 0.50},
+    "high":   {"integer_arithmetic": 0.95, "signed_numbers": 0.95, "equality_preservation": 0.95, "inverse_operations": 0.95, "addition_subtraction": 0.95, "multiplication_division": 0.95, "variable_isolation": 0.95, "transformation_order": 0.95, "simplification": 0.95, "distributive_property": 0.95, "solution_checking": 0.95}
+  },
+  "students": [
+    {"student_id": "student_001", "display_name": "Learner A (spec example)", "base": "medium", "overrides": {"inverse_operations": 0.35, "equality_preservation": 0.75, "variable_isolation": 0.40}, "misconceptions": ["incorrect_operation_order"]},
+    {"student_id": "student_002", "display_name": "Learner B (beginner)", "base": "low", "overrides": {}, "misconceptions": []},
+    {"student_id": "student_003", "display_name": "Learner C (intermediate)", "base": "medium", "overrides": {}, "misconceptions": []},
+    {"student_id": "student_004", "display_name": "Learner D (advanced)", "base": "high", "overrides": {}, "misconceptions": []},
+    {"student_id": "student_005", "display_name": "Learner E (weak on brackets)", "base": "medium", "overrides": {"distributive_property": 0.2, "simplification": 0.25}, "misconceptions": ["distribution_error"]}
+  ]
+}

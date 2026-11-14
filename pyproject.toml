@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-tutor"
+version = "0.1.0"
+description = "Adaptive LLM-based tutoring through learner modeling and praxeological knowledge representation (research prototype)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "pydantic>=2.6,<3",
+  "networkx>=3.2",
+  "sympy>=1.12",
+  "pandas>=2.1",
+  "numpy>=1.26",
+  "plotly>=5.18",
+  "streamlit>=1.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+package-dir = { "" = "src", "config" = "config" }
+packages = [
+  "adaptive_tutor",
+  "adaptive_tutor.domain",
+  "adaptive_tutor.learner",
+  "adaptive_tutor.analysis",
+  "adaptive_tutor.pedagogy",
+  "adaptive_tutor.llm",
+  "adaptive_tutor.tutoring",
+  "adaptive_tutor.evaluation",
+  "adaptive_tutor.storage",
+  "config",
+]
+
+[tool.setuptools.package-data]
+config = ["prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+markers = ["live: requires a running Ollama server (skipped unless ADAPTIVE_TUTOR_LIVE_TESTS=1)"]

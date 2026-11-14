@@ -1,0 +1,9 @@
+# Pinned minimum versions known to work with the prototype (Python 3.11+).
+pydantic>=2.6,<3
+networkx>=3.2
+sympy>=1.12
+pandas>=2.1
+numpy>=1.26
+plotly>=5.18
+streamlit>=1.32
+pytest>=8.0
