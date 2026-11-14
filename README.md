@@ -39,6 +39,8 @@ Student interface -> Interaction manager (TutorAgent) -> Response analyzer
 | Evaluation | `src/adaptive_tutor/evaluation` | Systems A/B/C, metrics, runner, reports and charts |
 | UI | `app/` | Streamlit: tutoring, learner dashboard, knowledge-graph explorer, research dashboard |
 
+Guide en français (PDF) : [docs/guide_fr/AdaptiveTutor_Guide_FR.pdf](docs/guide_fr/AdaptiveTutor_Guide_FR.pdf)
+
 Details: [docs/architecture.md](docs/architecture.md) · [docs/mathematical_models.md](docs/mathematical_models.md) · [docs/methodology.md](docs/methodology.md) · [docs/experimental_protocol.md](docs/experimental_protocol.md) · [docs/limitations.md](docs/limitations.md) · [docs/research_report.md](docs/research_report.md)
 
 ## Mathematics in one paragraph

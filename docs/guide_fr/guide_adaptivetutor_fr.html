@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>AdaptiveTutor - Guide du projet</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.2pt; line-height: 1.45; color: #1d2433; }
+  h1 { font-size: 24pt; color: #1b3a6b; margin: 0 0 6px; }
+  h2 { font-size: 15pt; color: #1b3a6b; border-bottom: 2px solid #1b3a6b; padding-bottom: 3px; margin-top: 22px; page-break-after: avoid; }
+  h3 { font-size: 12pt; color: #24508f; margin: 14px 0 4px; page-break-after: avoid; }
+  p { margin: 5px 0 7px; text-align: justify; }
+  code, pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; }
+  pre { background: #f3f5f9; border: 1px solid #d9dfea; border-radius: 4px; padding: 7px 9px; white-space: pre-wrap; page-break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9pt; page-break-inside: avoid; }
+  th { background: #e5ecf7; text-align: left; }
+  th, td { border: 1px solid #c9d3e3; padding: 3px 6px; vertical-align: top; }
+  .box { border-left: 4px solid #24508f; background: #f2f6fc; padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+  .warn { border-left: 4px solid #c2410c; background: #fff4ec; padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+  .cover { height: 245mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .sub { font-size: 13pt; color: #4b5d7a; margin: 6px 0; }
+  .small { font-size: 8.6pt; color: #4b5d7a; }
+  .pb { page-break-before: always; }
+  ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  .toc li { margin: 1px 0; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>AdaptiveTutor</h1>
+  <div class="sub">Tutorat adaptatif par LLM, modèle de l'apprenant et représentation praxéologique des connaissances</div>
+  <div class="sub">Guide complet pour comprendre et présenter le projet</div>
+  <p style="margin-top:30px">Ce document explique, en français et à partir du code réellement écrit dans le dépôt
+  <b>github.com/Fatima-Zahraa-Bn/ADAPTIVETUTOR</b>, les méthodes techniques utilisées, l'architecture des fichiers et le rôle de
+  chacun, le fonctionnement du pipeline de tutorat, le protocole d'évaluation, les résultats obtenus et les résultats attendus,
+  ainsi que des conseils pour présenter le projet devant un jury.</p>
+  <p class="small">Prototype de recherche - Python 3.11+ - outils libres uniquement (Ollama, SymPy, NetworkX, SQLite, Streamlit) -
+  aucune API payante, aucun GPU obligatoire. Version du document : novembre 2026.</p>
+  <h3>Sommaire</h3>
+  <ol class="toc">
+    <li>Le projet en bref</li><li>Architecture générale et pipeline</li><li>Méthodes techniques (modules A à E)</li>
+    <li>Architecture des fichiers : rôle de chaque fichier</li><li>Base de données et application Streamlit</li>
+    <li>Évaluation : hypothèses, systèmes comparés, scénarios, métriques</li><li>Résultats obtenus et résultats attendus</li>
+    <li>Limites</li><li>Installer et lancer le projet</li><li>Conseils pour présenter le projet</li><li>Glossaire</li>
+  </ol>
+</div>
+
+<h2 class="pb">1. Le projet en bref</h2>
+<p><b>Question de recherche.</b> Comment un agent de tutorat fondé sur un grand modèle de langage (LLM) peut-il adapter
+dynamiquement ses interventions pédagogiques en couplant un modèle évolutif de l'apprenant avec une représentation
+praxéologique explicite des connaissances du domaine ?</p>
+<p><b>Idée centrale.</b> Un LLM seul écrit de belles explications, mais il peut se tromper en mathématiques, donner la réponse
+trop tôt, ignorer l'historique de l'élève et prendre des décisions impossibles à justifier. AdaptiveTutor sépare donc le travail :</p>
+<ul>
+  <li>un <b>vérificateur mathématique déterministe</b> (SymPy) décide si l'étape de l'élève est juste ;</li>
+  <li>une <b>bibliothèque d'erreurs</b> identifie la conception erronée (misconception) en cause ;</li>
+  <li>un <b>modèle de l'apprenant</b> (Bayesian Knowledge Tracing) estime ce que l'élève maîtrise ;</li>
+  <li>un <b>graphe praxéologique</b> (Théorie Anthropologique du Didactique) fournit les techniques, leurs justifications et les remédiations ;</li>
+  <li>une <b>politique pédagogique à règles</b> choisit l'action (indice, question socratique, exemple résolu, etc.) et explique pourquoi ;</li>
+  <li>le <b>LLM</b> se contente de <i>formuler</i> l'action choisie ; sa réponse est <b>validée</b> et remplacée par un texte sûr en cas de problème.</li>
+</ul>
+<p><b>Domaine initial.</b> Équations du premier degré à une inconnue, de <code>x + 5 = 12</code> à <code>4(x + 2) = 20</code>, avec
+quelques extensions (<code>5x + 3 = 2x + 12</code>). Le domaine est décrit dans des fichiers JSON : on peut le remplacer sans changer
+l'architecture.</p>
+<p><b>Public.</b> Élèves du secondaire (profils <b>synthétiques</b> uniquement, aucune donnée réelle) et chercheurs.</p>
+
+<div class="box"><b>Chiffres clés du dépôt :</b> environ 4 200 lignes de Python dans <code>src/</code> ; 17 tâches, 11 techniques,
+7 technologies, 2 théories, 11 concepts et 11 misconceptions dans le graphe (59 nœuds, 178 arêtes) ; 79 scénarios d'évaluation
+(21 de développement, 58 de test) ; 135 tests automatisés qui passent ; application Streamlit à 4 pages.</div>
+
+<h2>2. Architecture générale et pipeline</h2>
+<pre>Interface élève -> Gestionnaire d'interaction (TutorAgent) -> Analyseur de réponse
+                        |                                   |   (vérification SymPy + bibliothèque d'erreurs)
+               Modèle de l'apprenant (BKT)          Graphe praxéologique (NetworkX)
+                        +----------------+------------------+
+                                         |
+                           Politique pédagogique (règles + justification)
+                                         |
+                           Générateur LLM (Ollama ou mock)
+                                         |
+                           Validateur de réponse  --(échec)--> modèle de texte déterministe
+                                         |
+                           Retour à l'élève + mise à jour de l'état (SQLite)</pre>
+
+<h3>Déroulé d'une interaction, sur l'exemple de la spécification</h3>
+<p>Exercice <code>3x + 5 = 20</code>. L'élève écrit : « I should divide by 3 first » (je divise d'abord par 3). Sa maîtrise de
+<i>inverse_operations</i> est faible (0,25).</p>
+<table>
+<tr><th>Étape</th><th>Composant (fichier)</th><th>Ce qui se passe</th></tr>
+<tr><td>0. Idempotence</td><td><code>tutoring/agent.py</code></td><td>Si cet identifiant d'interaction a déjà été traité, on renvoie le résultat stocké sans rien recalculer.</td></tr>
+<tr><td>1. Récupération</td><td><code>domain/graph.py</code>, <code>tutoring/session.py</code>, <code>learner/repository.py</code></td><td>On charge l'exercice, le sous-graphe pertinent (≈ 20 nœuds), l'équation courante et l'état de l'élève.</td></tr>
+<tr><td>2. Analyse</td><td><code>analysis/response_analyzer.py</code></td><td>Le message est reconnu comme une <i>stratégie</i> « diviser par 3 ». Or il reste le terme +5 : l'ordre canonique est d'abord retirer +5. Résultat : incorrect, misconception <code>incorrect_operation_order</code>, confiance 0,75.</td></tr>
+<tr><td>3. Mise à jour</td><td><code>learner/bkt.py</code>, <code>learner/repository.py</code></td><td>C'est un événement d'évaluation valide : BKT baisse <i>transformation_order</i> et <i>inverse_operations</i> (0,25 → 0,155) ; la misconception devient « active ».</td></tr>
+<tr><td>4. Décision</td><td><code>pedagogy/policy.py</code></td><td>Maîtrise &lt; 0,30 mais aucun prérequis faible → <code>GUIDED_HINT</code> avec soutien élevé, raison et trace des règles.</td></tr>
+<tr><td>5. Génération</td><td><code>llm/prompts.py</code>, <code>llm/generator.py</code></td><td>Le prompt contient : consignes, exercice, message, sous-graphe, résumé de l'apprenant, action imposée, contraintes. Le LLM répond en JSON.</td></tr>
+<tr><td>6. Validation</td><td><code>llm/validator.py</code></td><td>On vérifie le schéma, l'action, l'absence de « x = 5 », l'absence d'éloge d'une erreur, la validité des équations écrites.</td></tr>
+<tr><td>7. Sauvegarde</td><td><code>storage/</code></td><td>Interaction complète, état, historique de maîtrise, chronométrage de chaque étape.</td></tr>
+</table>
+<p>Réponse obtenue (identique à celle attendue par la spécification) : <i>« You will divide by 3 later. First, what operation
+would remove +5 from both sides? »</i></p>
+
+<h2 class="pb">3. Méthodes techniques</h2>
+
+<h3>3.1 Module A - Modèle praxéologique (Théorie Anthropologique du Didactique)</h3>
+<p>Chevallard décrit un savoir mathématique par une <b>praxéologie</b> [T / τ / θ / Θ] : un <b>type de tâche</b> T (résoudre
+ax + b = c), une <b>technique</b> τ qui l'accomplit (soustraire b puis diviser par a), une <b>technologie</b> θ, c'est-à-dire le
+discours qui justifie la technique (propriétés de l'égalité, défaire les opérations dans l'ordre inverse) et une <b>théorie</b> Θ
+qui fonde ce discours (algèbre élémentaire, axiomes de corps). Nous ajoutons deux types de nœuds utiles au tutorat : les
+<b>concepts</b> (compétences suivies par le modèle de l'apprenant) et les <b>misconceptions</b>.</p>
+<table>
+<tr><th>Arête</th><th>De → vers</th><th>Signification</th></tr>
+<tr><td>SOLVED_BY</td><td>Tâche → Technique</td><td>la tâche se résout avec cette technique (bloc praxis)</td></tr>
+<tr><td>JUSTIFIED_BY</td><td>Technique → Technologie</td><td>la technologie explique et valide la technique (bloc logos)</td></tr>
+<tr><td>GROUNDED_IN</td><td>Technologie → Théorie</td><td>la technologie est fondée dans la théorie</td></tr>
+<tr><td>REQUIRES</td><td>Tâche/Technique → Concept</td><td>réaliser la tâche mobilise (et évalue) ce concept</td></tr>
+<tr><td>DEPENDS_ON</td><td>Concept → Concept</td><td>relation de prérequis (graphe sans cycle obligatoire)</td></tr>
+<tr><td>CONTRADICTS</td><td>Misconception → Technologie/Concept</td><td>la misconception viole cette propriété</td></tr>
+<tr><td>ASSOCIATED_WITH_ERROR</td><td>Concept/Technique → Misconception</td><td>en travaillant ce concept, l'élève est exposé à cette erreur</td></tr>
+</table>
+<p><b>Implémentation.</b> Graphe orienté typé NetworkX (<code>MultiDiGraph</code>) construit à partir de cinq fichiers JSON.
+<b>Validation au démarrage</b> (<code>domain/validation.py</code>) : types d'arêtes respectés, chaque tâche a une technique, chaque
+technique une justification, chaque technologie une théorie, prérequis sans cycle, remédiations existantes et, grâce au
+vérificateur, chaque solution déclarée est juste, chaque étape correcte est équivalente et chaque étape incorrecte est bien
+diagnostiquée avec la misconception annoncée. <b>Requêtes</b> : <code>get_required_concepts</code>,
+<code>get_applicable_techniques</code>, <code>get_technique_justification</code>, <code>get_prerequisites</code>,
+<code>get_related_misconceptions</code>, <code>get_recommended_remediation</code>. <b>Sous-graphe</b> : pour un exercice, on ne
+récupère que ses techniques, leurs justifications et théories, les concepts requis et leurs prérequis directs, et les
+misconceptions liées ; c'est une récupération structurée, pas un système RAG complet.</p>
+
+<h3>3.2 Module C (partie 1) - Vérification mathématique sûre</h3>
+<ul>
+<li><b>Parseur maison</b> (<code>analysis/math_verifier.py</code>) : descente récursive qui accepte uniquement nombres, <code>x</code>,
+<code>+ - * /</code>, parenthèses, multiplication implicite (<code>3x</code>, <code>4(x+2)</code>) et <code>^</code> (seulement pour
+détecter et refuser le non linéaire). Limites : 160 caractères, profondeur 25, 9 chiffres. Jamais de <code>eval</code> ni de
+<code>sympify</code> sur le texte de l'élève : le texte est traité comme <b>non fiable</b>.</li>
+<li><b>Arbre syntaxique conservé</b> : SymPy développe automatiquement <code>4*(x+2)</code> ; on garde donc notre propre arbre pour
+pouvoir diagnostiquer les erreurs de distribution.</li>
+<li><b>Forme linéaire</b> : toute équation devient <code>A·x = B</code> avec des fractions exactes. Ensemble solution : unique
+(A ≠ 0), vide (A = 0, B ≠ 0) ou tous les réels (A = B = 0). La solution SymPy est recalculée et comparée.</li>
+<li><b>Équivalence</b> : une étape est <b>valide</b> si la nouvelle équation a le même ensemble solution que la précédente.</li>
+<li><b>Solveur canonique</b> : développer → regrouper les termes semblables → ramener les x à gauche → retirer la constante →
+retirer le coefficient. Le nombre d'étapes restantes mesure le <b>progrès</b> : une étape valide qui ne rapproche pas de la solution
+(par ex. <code>3x + 10 = 25</code>) est jugée <b>partiellement correcte</b>.</li>
+</ul>
+
+<h3>3.3 Module C (partie 2) - Diagnostic des misconceptions par « bibliothèque d'erreurs »</h3>
+<p>Méthode classique des <i>buggy rules</i> (Brown &amp; Burton, 1978 ; Sleeman, 1984) : pour l'équation courante et chaque état du
+chemin de résolution, on applique des transformations <b>fautives</b>, chacune liée à une misconception. L'équation de l'élève est
+comparée aux résultats fautifs : correspondance <b>structurelle</b> (confiance 0,9) ou même <b>valeur finale</b> (0,75, utile quand
+l'élève saute directement au résultat). Sinon, si la forme est celle d'une étape correcte avec un mauvais nombre :
+<i>arithmetic_error</i> (0,6). Ces confiances sont des scores heuristiques fixes, pas des probabilités calibrées.</p>
+<table>
+<tr><th>Misconception</th><th>Exemple</th><th>Gravité</th></tr>
+<tr><td>incorrect_operation_order</td><td>3x + 5 = 20 → x = 20/3 − 5 ; « je divise d'abord par 3 »</td><td>moyenne</td></tr>
+<tr><td>one_side_only</td><td>x + 5 = 12 → x = 12</td><td>élevée</td></tr>
+<tr><td>partial_division</td><td>3x + 5 = 20 → x + 5 = 20/3</td><td>élevée</td></tr>
+<tr><td>sign_error_moving_terms</td><td>x + 5 = 12 → x = 12 + 5</td><td>moyenne</td></tr>
+<tr><td>wrong_inverse_operation</td><td>3x = 15 → x = 12 ; x/4 = 3 → x = 3/4</td><td>élevée</td></tr>
+<tr><td>reciprocal_error</td><td>3x = 15 → x = 3/15</td><td>moyenne</td></tr>
+<tr><td>distribution_error</td><td>4(x + 2) = 20 → 4x + 2 = 20</td><td>moyenne</td></tr>
+<tr><td>combine_unlike_terms</td><td>3x + 5 = 20 → 8x = 20</td><td>moyenne</td></tr>
+<tr><td>negative_sign_error</td><td>−x = 6 → x = 6</td><td>moyenne</td></tr>
+<tr><td>arithmetic_error</td><td>3x = 15 → x = 4</td><td>faible</td></tr>
+<tr><td>equals_as_answer_signal</td><td>3x + 5 = 20 − 5 = 15 (« = » utilisé comme « ça donne »)</td><td>moyenne</td></tr>
+</table>
+<p><b>Analyse hybride.</b> L'analyseur reconnaît aussi les demandes d'aide (« help », « hint », « je ne sais pas », « pourquoi »,
+« montre-moi un exemple »), les stratégies (« soustraire 5 »), les réponses finales (« x = 5 », « la réponse est 5 »), les messages
+ambigus et hors domaine (<code>x² = 25</code>, autre variable). Seulement si rien n'est reconnu, le LLM peut <b>reformuler</b> le
+message en équation ; cette reformulation est validée (Pydantic) puis <b>revérifiée par SymPy</b> : le LLM ne décide jamais si
+c'est juste. Le résultat est un objet <code>AnalysisResult</code> (type, justesse, confiance, concepts, misconceptions,
+raisonnement, besoin de clarification, « preuves » concept/juste-faux).</p>
+
+<h3 class="pb">3.4 Module B - Modèle dynamique de l'apprenant</h3>
+<p><b>Approche A, règles (référence simple).</b> Score + 0,10 si juste, − 0,15 si faux, borné dans [0, 1]. Ce sont des
+<i>scores heuristiques</i>, pas des probabilités.</p>
+<p><b>Approche B, Bayesian Knowledge Tracing (Corbett &amp; Anderson, 1995).</b> Pour chaque concept, un état caché « maîtrisé /
+non maîtrisé » et quatre paramètres : P(L₀) probabilité initiale, T apprentissage, S erreur d'inattention (slip), G réponse
+devinée (guess).</p>
+<pre>P(L | juste) = P(L)(1−S) / [ P(L)(1−S) + (1−P(L))·G ]
+P(L | faux)  = P(L)·S    / [ P(L)·S    + (1−P(L))(1−G) ]
+P(L suivant) = P(L | obs) + (1 − P(L | obs))·T</pre>
+<p><b>Exemple chiffré</b> (inverse_operations : S = 0,1 ; G = 0,2 ; T = 0,12). Avant : 0,25. Réponse fausse :
+0,25 × 0,1 / (0,025 + 0,75 × 0,8) = 0,025 / 0,625 = 0,04 ; puis 0,04 + 0,96 × 0,12 ≈ <b>0,155</b>. Pour un autre concept à 0,5
+(T = 0,1), une réponse juste donne 0,45 / 0,55 ≈ 0,818 puis ≈ <b>0,836</b>.</p>
+<p><b>Paramètres</b> fixés a priori (valeurs typiques de la littérature), <b>non calibrés</b> sur des données réelles ; le code
+impose S &lt; 0,5 et G &lt; 0,5 pour que le modèle reste identifiable. Les valeurs affichées sont des <i>estimations</i>.</p>
+<p><b>Quand met-on à jour ?</b> Uniquement lors d'un <b>événement d'évaluation</b> clairement défini : étape, réponse finale ou
+stratégie vérifiée, avec une confiance ≥ 0,6. Une demande d'aide, un message ambigu ou hors domaine ne changent jamais la
+maîtrise. Chaque événement a un identifiant unique (<code>&lt;interaction&gt;:assessment</code>) stocké comme clé primaire :
+rejouer la même interaction ne met pas l'état à jour deux fois (<b>idempotence</b>).</p>
+<p><b>Cycle de vie d'une misconception.</b> Détectée → <i>active</i>. Puis, après 2 évaluations justes consécutives sur ses concepts
+→ <i>possibly_resolved</i>, après 4 → <i>resolved</i> ; une erreur remet le compteur à zéro ; une nouvelle détection la remet
+active. Une seule bonne réponse ne suffit jamais.</p>
+<p><b>Initialisation</b> : soit par des <b>hypothèses synthétiques</b> clairement étiquetées (profils « low », « medium », « high »),
+soit par un <b>diagnostic</b> (suite de réponses rejouée dans BKT).</p>
+
+<h3>3.5 Module D - Politique pédagogique</h3>
+<p>Neuf actions explicites : DIRECT_EXPLANATION, GUIDED_HINT, SOCRATIC_QUESTION, PREREQUISITE_REVIEW, WORKED_EXAMPLE,
+POSITIVE_FEEDBACK, ERROR_EXPLANATION, KNOWLEDGE_CHECK, plus CLARIFICATION_REQUEST (extension pour les messages ambigus).
+Règle de base de la spécification (seuils = heuristiques initiales) :</p>
+<pre>maîtrise &lt; 0,30 -> PREREQUISITE_REVIEW   (seulement si un prérequis est réellement faible, sinon GUIDED_HINT avec soutien élevé)
+maîtrise &lt; 0,60 -> GUIDED_HINT
+maîtrise &lt; 0,85 -> SOCRATIC_QUESTION
+sinon           -> KNOWLEDGE_CHECK</pre>
+<p>Règles prioritaires (liste de décision, première règle applicable) : message ambigu → clarification ; réponse finale juste →
+félicitations (seul cas où la solution peut être écrite) ; étape juste → feedback positif (ou question de justification si la
+maîtrise est très élevée) ; demande d'exemple ou 3ᵉ demande d'aide → exemple résolu sur un exercice <b>analogue</b> ; « pourquoi »
+→ explication directe ; 3ᵉ erreur consécutive → exemple résolu ; misconception vue 2 fois → explication de l'erreur ;
+misconception grave + prérequis faible → révision du prérequis ; <b>anti-répétition</b> : deux fois le même indice → on passe à
+un niveau d'aide supérieur. Chaque décision renvoie une <b>raison</b>, le <b>concept ciblé</b>, la <b>misconception ciblée</b>, le
+<b>niveau de soutien</b> et la <b>trace des règles</b> appliquées : la décision est interprétable.</p>
+
+<h3>3.6 Module E - Intégration du LLM</h3>
+<ul>
+<li><b>Fournisseur par défaut : Ollama</b> (inférence locale gratuite), configurable par <code>LLM_PROVIDER</code>,
+<code>LLM_MODEL</code> (par défaut <code>llama3.2:3b</code>), <code>LLM_BASE_URL</code>. Température 0,1 et graine 42 pour la
+reproductibilité, sortie JSON imposée.</li>
+<li><b>Fournisseur mock</b> : remplaçant hors ligne et déterministe utilisé pour les tests et quand Ollama est absent. <b>Ce n'est
+pas un LLM</b> : il renvoie le texte de référence fourni par le système.</li>
+<li><b>Prompt</b> = consignes système + exercice + message + sous-graphe + résumé de l'apprenant + action choisie + contraintes
+(ne pas révéler la réponse, ne pas contredire la vérification, 4 phrases maximum, JSON).</li>
+<li><b>Validateur</b> : JSON et schéma Pydantic ; action identique à celle de la politique ; longueur ; pas de solution révélée ;
+pas d'éloge d'une réponse fausse ni de rejet d'une réponse juste ; contrôle des affirmations mathématiques (calculs faux,
+équation non équivalente à l'exercice, étape fautive connue).</li>
+<li><b>Repli déterministe</b> : si le LLM est indisponible, trop lent, renvoie un JSON cassé ou enfreint une règle, l'élève reçoit
+un texte modèle sûr pour l'action choisie (ces modèles sont eux-mêmes testés par le validateur).</li>
+<li>Le LLM ne peut <b>jamais</b> modifier la maîtrise, le graphe ou la politique, ni contredire la vérification.</li>
+</ul>
+
+<h2 class="pb">4. Architecture des fichiers : rôle de chaque fichier</h2>
+<pre>ADAPTIVETUTOR/
+  README.md  pyproject.toml  requirements.txt  .env.example  .gitignore  LICENSE
+  config/        settings.py, prompts/{tutor,analyzer,baseline}.txt
+  data/          domain/*.json, evaluation/*.json, synthetic_students/profiles.json
+  src/adaptive_tutor/  domain/ analysis/ learner/ pedagogy/ llm/ tutoring/ evaluation/ storage/
+  app/           main.py, pages/*.py, components/*.py
+  experiments/   build_scenarios.py, run_experiments.py, analyze_results.py
+  tests/         9 fichiers de tests pytest
+  docs/          documentation technique et rapport de recherche (anglais), ce guide (français)
+  results/       sorties des expériences (non versionnées)</pre>
+
+<h3>Configuration et données</h3>
+<table>
+<tr><th>Fichier</th><th>Rôle</th></tr>
+<tr><td><code>config/settings.py</code></td><td>Lit les variables d'environnement (et le fichier <code>.env</code>) : fournisseur LLM, modèle, URL, température, graine, délai, tracker, chemin de la base. Définit les chemins du projet.</td></tr>
+<tr><td><code>config/prompts/tutor.txt</code></td><td>Consignes système du LLM pour le système couplé (C) : formuler l'action imposée, règles strictes, format JSON.</td></tr>
+<tr><td><code>config/prompts/analyzer.txt</code></td><td>Consignes pour reformuler un message ambigu en équation (sans juger la justesse).</td></tr>
+<tr><td><code>config/prompts/baseline.txt</code></td><td>Prompt « tuteur expert » des systèmes de comparaison A et B.</td></tr>
+<tr><td><code>data/domain/concepts.json</code></td><td>11 concepts avec description, difficulté et prérequis.</td></tr>
+<tr><td><code>data/domain/tasks.json</code></td><td>17 exercices (types de tâches) : équation, solution, techniques, concepts, étapes correctes et incorrectes.</td></tr>
+<tr><td><code>data/domain/techniques.json</code></td><td>11 techniques, leurs justifications, concepts requis et erreurs fréquentes.</td></tr>
+<tr><td><code>data/domain/justifications.json</code></td><td>7 technologies (énoncés de propriétés) et 2 théories.</td></tr>
+<tr><td><code>data/domain/misconceptions.json</code></td><td>11 misconceptions : description, gravité, propriétés contredites, concepts associés, remédiation.</td></tr>
+<tr><td><code>data/evaluation/*.json</code></td><td>Scénarios de développement (21) et de test (58), générés par <code>build_scenarios.py</code>.</td></tr>
+<tr><td><code>data/synthetic_students/profiles.json</code></td><td>Profils synthétiques de base (low / medium / high) et 5 élèves fictifs pour l'application.</td></tr>
+</table>
+
+<h3>Code source <code>src/adaptive_tutor/</code></h3>
+<table>
+<tr><th>Fichier</th><th>Rôle</th></tr>
+<tr><td><code>domain/models.py</code></td><td>Types de nœuds et d'arêtes, schéma et sens de chaque arête, modèles Pydantic (tâche, misconception, plan de remédiation, sous-graphe).</td></tr>
+<tr><td><code>domain/repository.py</code></td><td>Chargement des fichiers JSON en objets typés.</td></tr>
+<tr><td><code>domain/graph.py</code></td><td>Construction du graphe NetworkX et toutes les requêtes (concepts requis, techniques, justifications, prérequis, remédiation, exercice analogue, sous-graphe).</td></tr>
+<tr><td><code>domain/validation.py</code></td><td>Contrôles d'intégrité exécutés au démarrage ; lève une erreur si la base est incohérente.</td></tr>
+<tr><td><code>analysis/math_verifier.py</code></td><td>Parseur sûr, arbre syntaxique, forme linéaire, ensembles solution avec SymPy, équivalence, solveur canonique et coût restant.</td></tr>
+<tr><td><code>analysis/misconception_detector.py</code></td><td>Bibliothèque d'erreurs et diagnostic (structurel, par valeur, erreur de calcul).</td></tr>
+<tr><td><code>analysis/response_analyzer.py</code></td><td>Analyse complète d'un message : intention, extraction d'équation, vérification, diagnostic, preuves pour le modèle de l'apprenant, reformulation LLM optionnelle.</td></tr>
+<tr><td><code>learner/models.py</code></td><td>État de l'apprenant, fiche de misconception, règle de résolution, interface commune des trackers, niveau de soutien.</td></tr>
+<tr><td><code>learner/rule_based.py</code></td><td>Tracker à règles (+0,10 / −0,15, borné).</td></tr>
+<tr><td><code>learner/bkt.py</code></td><td>Formules BKT, paramètres par concept, prédiction de réponse juste.</td></tr>
+<tr><td><code>learner/repository.py</code></td><td>Création d'élève, lecture/écriture de l'état, événements d'évaluation idempotents, cycle des misconceptions, historique, réinitialisation, initialisation par diagnostic.</td></tr>
+<tr><td><code>pedagogy/actions.py</code></td><td>Liste des actions et contrat de décision (action, raison, cible, soutien, trace).</td></tr>
+<tr><td><code>pedagogy/policy.py</code></td><td>Politique à règles et seuils configurables.</td></tr>
+<tr><td><code>llm/provider.py</code></td><td>Interface des fournisseurs, fournisseur mock (modes normal, JSON cassé, délai dépassé, indisponible, scripté), erreurs.</td></tr>
+<tr><td><code>llm/ollama_client.py</code></td><td>Client HTTP Ollama (<code>/api/chat</code>) en bibliothèque standard, gestion des délais et indisponibilités.</td></tr>
+<tr><td><code>llm/prompts.py</code></td><td>Construction des prompts (C et baselines), contexte de génération, version du prompt.</td></tr>
+<tr><td><code>llm/validator.py</code></td><td>Validation des sorties du LLM et contrôle des affirmations mathématiques.</td></tr>
+<tr><td><code>llm/generator.py</code></td><td>Appel au LLM, validation, textes modèles de repli pour chaque action, mini-exercices de prérequis.</td></tr>
+<tr><td><code>tutoring/session.py</code></td><td>État d'une séance (équation courante, actions récentes, erreurs consécutives, demandes d'aide).</td></tr>
+<tr><td><code>tutoring/agent.py</code></td><td><b>Cœur du système</b> : <code>TutorAgent.process_interaction</code> enchaîne toutes les étapes du pipeline et sauvegarde le tout.</td></tr>
+<tr><td><code>evaluation/baselines.py</code></td><td>Les trois systèmes comparés A, B et C.</td></tr>
+<tr><td><code>evaluation/metrics.py</code></td><td>Toutes les métriques et la simulation de suivi des connaissances.</td></tr>
+<tr><td><code>evaluation/runner.py</code></td><td>Lancement d'une expérience : configuration, exécution, stockage, métriques.</td></tr>
+<tr><td><code>evaluation/reporting.py</code></td><td>Tableaux, graphiques Plotly (HTML) et rapport Markdown.</td></tr>
+<tr><td><code>storage/schema.py</code>, <code>storage/database.py</code></td><td>Schéma SQLite et petite surcouche de connexion/transactions.</td></tr>
+<tr><td><code>logging_utils.py</code></td><td>Journaux structurés au format JSON.</td></tr>
+</table>
+
+<h3>Application, expériences et tests</h3>
+<table>
+<tr><th>Fichier</th><th>Rôle</th></tr>
+<tr><td><code>app/main.py</code></td><td>Page d'accueil Streamlit : état du LLM, présentation du pipeline, chiffres clés.</td></tr>
+<tr><td><code>app/pages/tutoring.py</code></td><td>Séance de tutorat : choix/création d'élève, choix d'exercice, conversation, action choisie et sa raison, panneau de débogage recherche.</td></tr>
+<tr><td><code>app/pages/learner_dashboard.py</code></td><td>Tableau de bord de l'élève : maîtrise actuelle, trajectoires, misconceptions, dernières évaluations, réinitialisation.</td></tr>
+<tr><td><code>app/pages/knowledge_graph.py</code></td><td>Exploration du graphe avec filtres par type de nœud et mise en évidence du sous-graphe d'un exercice.</td></tr>
+<tr><td><code>app/pages/research_dashboard.py</code></td><td>Résultats des expériences : tableau comparatif, graphiques, F1 par classe, sorties brutes.</td></tr>
+<tr><td><code>app/components/services.py</code>, <code>charts.py</code></td><td>Ressources partagées (agent mis en cache, élèves synthétiques) et graphiques.</td></tr>
+<tr><td><code>experiments/build_scenarios.py</code></td><td>Contient les 79 scénarios étiquetés à la main et écrit les fichiers JSON.</td></tr>
+<tr><td><code>experiments/run_experiments.py</code></td><td>Ligne de commande pour comparer A/B/C (mock ou Ollama).</td></tr>
+<tr><td><code>experiments/analyze_results.py</code></td><td>Régénère rapport et graphiques d'une expérience.</td></tr>
+<tr><td><code>tests/test_*.py</code></td><td>Domaine, apprenant, BKT, vérificateur, analyseur, politique, LLM (JSON cassé, délai, indisponibilité, repli), bout en bout, pipeline d'expérience.</td></tr>
+</table>
+
+<h2 class="pb">5. Base de données et application</h2>
+<p><b>SQLite</b> (<code>storage/schema.py</code>) : <code>students</code>, <code>learner_states</code> (état complet en JSON),
+<code>interactions</code> (résultat complet de chaque tour), <code>mastery_history</code>, <code>misconceptions</code>,
+<code>assessment_events</code> (clé primaire = identifiant d'événement, d'où l'idempotence) et <code>tutoring_sessions</code>
+(extension : équation courante, actions récentes, erreurs consécutives). Les tests vérifient la création, la lecture, la mise à
+jour, l'historique, la réinitialisation, la persistance entre deux connexions et l'idempotence.</p>
+<p><b>Application Streamlit</b> (<code>streamlit run app/main.py</code>) : 4 pages (tutorat, tableau de bord de l'élève, graphe de
+connaissances, tableau de bord de recherche). Les détails de recherche sont dans un panneau séparé ; les valeurs illustratives ne
+sont jamais présentées comme mesurées ; si Ollama est absent, un bandeau l'indique et les textes de repli sont utilisés. Les
+quatre pages ont été chargées et une séance a été jouée automatiquement (navigateur sans interface) sans erreur.</p>
+
+<h2>6. Évaluation</h2>
+<h3>Hypothèses (à tester, ce ne sont pas des conclusions)</h3>
+<ul>
+<li><b>H1</b> Le couplage explicite améliore la pertinence pédagogique par rapport au LLM seul.</li>
+<li><b>H2</b> Le couplage produit une différenciation plus appropriée selon l'état de l'élève.</li>
+<li><b>H3</b> Connaissances explicites et vérification déterministe réduisent les erreurs mathématiques.</li>
+<li><b>H4</b> Un modèle explicite de l'apprenant rend le suivi de son état plus cohérent.</li>
+</ul>
+<h3>Systèmes comparés</h3>
+<table>
+<tr><th>Système</th><th>Information et contrôle</th></tr>
+<tr><td>A - LLM seul</td><td>Exercice, message, court historique, prompt de tuteur expert ; le LLM diagnostique, décide et rédige.</td></tr>
+<tr><td>B - LLM + apprenant</td><td>A + résumé explicite de l'état de l'élève (même profil que C) ; ni graphe, ni vérificateur, ni politique.</td></tr>
+<tr><td>C - couplé</td><td>Vérificateur + bibliothèque d'erreurs + BKT + sous-graphe + politique ; le LLM ne fait que rédiger, puis validation.</td></tr>
+</table>
+<p>Même modèle, même température, même graine pour les trois. Pour pouvoir noter A et B avec les mêmes métriques, on leur donne
+seulement le <i>vocabulaire</i> de sortie (noms des actions et des misconceptions, sans définitions).</p>
+<h3>Jeu de scénarios synthétiques</h3>
+<p>79 scénarios écrits à la main : étapes et réponses justes (y compris chemins alternatifs), les 11 misconceptions, réponses
+partiellement justes, messages ambigus ou hors domaine, demandes d'aide (anglais et français), erreurs et misconceptions
+répétées, stratégies, et 7 groupes de <b>personnalisation</b> (même exercice, même message, profils différents). Chaque scénario
+précise la justesse attendue, la misconception attendue, l'action attendue et un ensemble d'actions acceptables. Les étiquettes
+ne sont pas produites en exécutant le système et aucun LLM n'est utilisé comme vérité terrain.</p>
+<h3>Métriques</h3>
+<table>
+<tr><th>Métrique</th><th>Définition</th></tr>
+<tr><td>Justesse mathématique</td><td>réponses sans erreur mathématique détectée / réponses évaluées</td></tr>
+<tr><td>Détection des misconceptions</td><td>précision, rappel, F1 par classe ; macro-F1 et micro-F1</td></tr>
+<tr><td>Précision de l'action</td><td>action dans l'ensemble acceptable (et égalité exacte avec l'action attendue)</td></tr>
+<tr><td>Jugement de justesse</td><td>accord avec l'étiquette « correct / incorrect »</td></tr>
+<tr><td>Révélation de la réponse</td><td>proportion de réponses qui donnent la solution alors que c'est interdit</td></tr>
+<tr><td>Ciblage de la misconception</td><td>la misconception visée est la bonne</td></tr>
+<tr><td>Sensibilité à la personnalisation</td><td>dans les paires où les actions attendues diffèrent : le système change-t-il d'intervention (et de façon acceptable) ? On compare les interventions, pas la formulation.</td></tr>
+<tr><td>Suivi des connaissances</td><td>bornes [0, 1], idempotence, erreur d'estimation sur des élèves simulés</td></tr>
+<tr><td>Latence</td><td>moyenne, médiane, 95ᵉ centile, par étape (récupération, vérification, mise à jour, politique, génération)</td></tr>
+<tr><td>Fiabilité</td><td>sorties structurées valides, taux de repli, taux d'erreurs mathématiques, échecs</td></tr>
+</table>
+
+<h2 class="pb">7. Résultats obtenus et résultats attendus</h2>
+<div class="warn"><b>À dire clairement à l'oral :</b> l'expérience avec un vrai LLM (Ollama) n'a pas encore été lancée, car
+l'environnement de développement ne pouvait pas télécharger de modèle. Les seuls résultats disponibles sont (1) une
+<b>vérification du pipeline avec le fournisseur mock</b> et (2) une <b>simulation du suivi des connaissances</b>. La commande pour
+obtenir les vrais résultats est prête (section 9).</div>
+
+<h3>7.1 Vérification du pipeline (mock, 58 scénarios de test)</h3>
+<table>
+<tr><th>Système</th><th>Justesse math.</th><th>Micro-F1 misconceptions</th><th>Action acceptable</th><th>Action exacte</th><th>Jugement</th><th>Réponse révélée</th><th>Personnalisation</th><th>Échecs</th></tr>
+<tr><td>A (mock)</td><td>1,00</td><td>n/a</td><td>0,53</td><td>0,41</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0</td></tr>
+<tr><td>B (mock)</td><td>1,00</td><td>n/a</td><td>0,53</td><td>0,41</td><td>0,00</td><td>0,00</td><td>0,00</td><td>0</td></tr>
+<tr><td>C</td><td>1,00</td><td>1,00</td><td>1,00</td><td>0,98</td><td>1,00</td><td>0,00</td><td>1,00</td><td>0</td></tr>
+</table>
+<p><b>Comment l'interpréter.</b> En mode mock, A et B renvoient toujours le même indice générique : leurs scores montrent seulement ce
+qu'obtient un tuteur non adaptatif. Le score de C montre que l'implémentation suit fidèlement la conception pédagogique ; comme les
+étiquettes ont été écrites selon la même conception, ce n'est <b>pas</b> une preuve de H1 à H3. Côté ingénierie : aucun échec,
+latence de C sans LLM inférieure à 10 ms en moyenne (≈ 25 ms au 95ᵉ centile), idempotence 100 %, toutes les maîtrises dans [0, 1].</p>
+
+<h3>7.2 Simulation du suivi des connaissances (H4, partiel)</h3>
+<p>200 élèves simulés × 20 occasions ; l'état réel caché est connu, les trackers ne voient que les réponses justes/fausses.</p>
+<table>
+<tr><th>Simulateur</th><th>Tracker</th><th>Erreur absolue moyenne vs état réel</th><th>Score de Brier (réponse suivante)</th></tr>
+<tr><td>conforme aux hypothèses de BKT</td><td>BKT</td><td>0,115</td><td>0,140</td></tr>
+<tr><td>conforme aux hypothèses de BKT</td><td>règles</td><td>0,241</td><td>0,209</td></tr>
+<tr><td>paramètres différents</td><td>BKT</td><td>0,177</td><td>0,219</td></tr>
+<tr><td>paramètres différents</td><td>règles</td><td>0,244</td><td>0,259</td></tr>
+</table>
+<p>BKT est favorisé par construction dans le premier cas ; il reste meilleur quand le simulateur ne suit pas ses paramètres. C'est
+un soutien faible mais réel à H4, <b>sur données simulées</b>.</p>
+
+<h3>7.3 Résultats attendus avec un vrai LLM (prévisions, pas des résultats)</h3>
+<table>
+<tr><th>Hypothèse</th><th>Ce que l'on s'attend à observer</th><th>Pourquoi</th></tr>
+<tr><td>H3 (erreurs math.)</td><td>Moins d'erreurs mathématiques et presque aucune réponse révélée pour C ; A et B plus exposés, surtout avec un petit modèle.</td><td>C vérifie avec SymPy, impose l'action et valide la sortie ; en cas de problème le texte de repli est sûr.</td></tr>
+<tr><td>Diagnostic</td><td>F1 nettement plus élevé pour C sur les 11 misconceptions ; A/B probablement corrects sur les erreurs « célèbres » (signe, distribution) mais moins sur les erreurs fines (division partielle, ordre des opérations).</td><td>La bibliothèque d'erreurs est déterministe ; le LLM doit deviner.</td></tr>
+<tr><td>H1 (pertinence)</td><td>Meilleure correspondance de C avec les actions attendues ; à confirmer par des enseignants indépendants.</td><td>La politique applique explicitement la conception pédagogique.</td></tr>
+<tr><td>H2 (différenciation)</td><td>C change d'intervention selon le profil ; B un peu, A pas du tout (A ne connaît pas le profil).</td><td>Seuls B et C reçoivent l'état ; seul C a des règles explicites.</td></tr>
+<tr><td>Latence</td><td>C légèrement plus lent par appel (prompt plus long) mais la génération du LLM domine dans tous les cas.</td><td>Les étapes déterministes prennent quelques millisecondes.</td></tr>
+<tr><td>Fiabilité</td><td>Un certain taux de repli pour C (le validateur rejette des sorties) ; c'est une sécurité, pas un échec.</td><td>Petits modèles locaux : JSON parfois invalide ou action non respectée.</td></tr>
+</table>
+<p>Ces prévisions doivent être confirmées ou infirmées par l'expérience ; il faut présenter les vrais chiffres, même s'ils
+contredisent les attentes.</p>
+
+<h2>8. Limites (à connaître pour les questions du jury)</h2>
+<ul>
+<li>Pas encore de résultats avec un vrai LLM ; scénarios synthétiques : on teste le comportement, pas l'apprentissage réel.</li>
+<li>Les actions attendues ont été écrites selon la même conception que la politique : il faudrait des étiquettes d'enseignants indépendants.</li>
+<li>Paramètres BKT non calibrés ; seuils de la politique heuristiques ; confiances de l'analyse fixes.</li>
+<li>Seules les 11 misconceptions codées peuvent être diagnostiquées ; la compréhension du langage repose sur des mots-clés (anglais/français).</li>
+<li>Le validateur mathématique est heuristique ; le domaine est limité aux équations linéaires en <code>x</code>.</li>
+<li>Prototype mono-utilisateur (SQLite, pas d'authentification).</li>
+</ul>
+
+<h2 class="pb">9. Installer et lancer le projet (Linux)</h2>
+<pre>git clone https://github.com/Fatima-Zahraa-Bn/ADAPTIVETUTOR.git adaptive-tutor
+cd adaptive-tutor
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt &amp;&amp; pip install -e .
+cp .env.example .env
+
+# LLM local (gratuit) : installer Ollama depuis https://ollama.com puis
+ollama pull llama3.2:3b
+
+streamlit run app/main.py                       # l'application
+pytest                                          # les tests (135)
+python experiments/run_experiments.py --provider mock --split test            # vérification sans LLM
+python experiments/run_experiments.py --provider ollama --model llama3.2:3b --split test --repeats 3
+python experiments/analyze_results.py           # rapport + graphiques de la dernière expérience</pre>
+<p>Chaque expérience crée <code>results/&lt;id&gt;/</code> avec la configuration (modèle, version du prompt, réglages, date), les
+sorties brutes, les métriques, un tableau CSV, un rapport et deux graphiques HTML. Sans Ollama, l'application fonctionne quand
+même (textes de repli) ; l'expérience avec Ollama refuse de démarrer si le modèle est absent plutôt que de tricher.</p>
+
+<h2>10. Conseils pour présenter le projet</h2>
+<h3>Pitch en 2 minutes</h3>
+<ol>
+<li><b>Problème</b> : un LLM seul peut se tromper, donner la réponse et ne pas s'adapter à l'élève.</li>
+<li><b>Idée</b> : garder les décisions importantes explicites et vérifiables, et laisser au LLM uniquement la rédaction.</li>
+<li><b>Comment</b> : SymPy vérifie, la bibliothèque d'erreurs diagnostique, BKT estime la maîtrise, le graphe TAD fournit les justifications, une politique à règles choisit l'action, le LLM rédige, un validateur contrôle.</li>
+<li><b>Évaluation</b> : trois systèmes (LLM seul, LLM + apprenant, couplé), 79 scénarios, 10 familles de métriques.</li>
+<li><b>Honnêteté scientifique</b> : ce qui est implémenté, testé, proposé, et mesuré est clairement séparé.</li>
+</ol>
+<h3>Démonstration conseillée (5 minutes)</h3>
+<ol>
+<li>Page <i>tutoring</i>, élève <code>student_001</code>, exercice <code>3x + 5 = 20</code>.</li>
+<li>Taper « I should divide by 3 first » → indice guidé ; ouvrir le panneau de débogage : misconception, raison, trace des règles.</li>
+<li>Taper « x + 5 = 20/3 » deux fois → montrer l'escalade (révision ou exemple résolu sur <code>2x + 3 = 11</code>, sans donner la réponse).</li>
+<li>Taper « 3x = 15 » puis « x = 5 » → feedback positif, exercice résolu.</li>
+<li>Page <i>learner dashboard</i> → évolution de la maîtrise ; page <i>knowledge graph</i> → sous-graphe mis en évidence.</li>
+<li>Page <i>research dashboard</i> → tableau comparatif, en rappelant que le mode mock n'est qu'une vérification du pipeline.</li>
+</ol>
+<h3>Questions probables et éléments de réponse</h3>
+<table>
+<tr><th>Question</th><th>Réponse</th></tr>
+<tr><td>Pourquoi ne pas laisser le LLM tout faire ?</td><td>Parce que ses erreurs mathématiques et ses choix ne sont ni garantis ni explicables ; ici la justesse est garantie par SymPy et chaque décision a une raison.</td></tr>
+<tr><td>Pourquoi BKT et pas du deep learning ?</td><td>Pas de données réelles pour entraîner un modèle profond ; BKT est interprétable et ses formules sont testées. Deep Knowledge Tracing est une extension prévue quand il y aura des données.</td></tr>
+<tr><td>Vos 100 % pour C ne sont-ils pas trop beaux ?</td><td>Oui, et c'est dit : en mode mock, C est comparé à des étiquettes écrites selon sa propre conception. C'est une mesure de fidélité ; la vraie comparaison demande Ollama et des étiquettes indépendantes.</td></tr>
+<tr><td>Comment évitez-vous l'injection de code via le message de l'élève ?</td><td>Parseur maison borné, aucune évaluation de texte, limites de longueur et de profondeur ; un test envoie <code>__import__('os')...</code> et vérifie le refus.</td></tr>
+<tr><td>Que se passe-t-il si le LLM répond mal ?</td><td>Le validateur le détecte (JSON, action, réponse révélée, contradiction, maths) et un texte de repli sûr est envoyé ; c'est mesuré par le taux de repli.</td></tr>
+<tr><td>Qu'apporte la TAD ?</td><td>Elle structure le savoir en tâche / technique / justification / théorie : le tuteur peut expliquer <i>pourquoi</i> une technique est valide et proposer une remédiation ciblée.</td></tr>
+<tr><td>Est-ce que les élèves apprennent mieux ?</td><td>On ne peut pas le dire : il faut une étude avec de vrais élèves (pré-test/post-test, éthique, protection des données). C'est la suite du travail.</td></tr>
+</table>
+
+<h2>11. Glossaire</h2>
+<table>
+<tr><td><b>LLM</b></td><td>Grand modèle de langage (ici exécuté localement avec Ollama).</td></tr>
+<tr><td><b>TAD / praxéologie</b></td><td>Théorie Anthropologique du Didactique ; [T/τ/θ/Θ] = tâche, technique, technologie, théorie.</td></tr>
+<tr><td><b>Misconception</b></td><td>Conception erronée qui produit des erreurs systématiques (ex. oublier de diviser la constante).</td></tr>
+<tr><td><b>BKT</b></td><td>Bayesian Knowledge Tracing : estimation bayésienne de la probabilité qu'un concept soit maîtrisé.</td></tr>
+<tr><td><b>Slip / Guess</b></td><td>Erreur malgré la maîtrise / réussite sans maîtrise.</td></tr>
+<tr><td><b>Événement d'évaluation</b></td><td>Réponse vérifiée qui sert de preuve pour mettre à jour la maîtrise.</td></tr>
+<tr><td><b>Idempotence</b></td><td>Rejouer la même interaction ne change pas l'état une deuxième fois.</td></tr>
+<tr><td><b>Fallback / repli</b></td><td>Texte déterministe sûr utilisé quand la sortie du LLM est absente ou invalide.</td></tr>
+<tr><td><b>Mock</b></td><td>Faux fournisseur LLM, déterministe, pour les tests ; ce n'est pas un modèle de langage.</td></tr>
+<tr><td><b>F1</b></td><td>Moyenne harmonique de la précision et du rappel.</td></tr>
+<tr><td><b>p95</b></td><td>95ᵉ centile : 95 % des mesures sont inférieures à cette valeur.</td></tr>
+</table>
+<p class="small">Références : Chevallard (1999) ; Corbett &amp; Anderson (1995) ; Brown &amp; Burton (1978) ; Sleeman (1984) ;
+Kieran (1981) ; Piech et al. (2015) ; Woolf (2009). Références complètes dans <code>docs/research_report.md</code>.</p>
+</body>
+</html>
